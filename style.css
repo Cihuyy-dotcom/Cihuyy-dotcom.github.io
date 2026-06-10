@@ -1,28 +1,29 @@
 body {
     background-color: #0f172a;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
     margin: 0;
-    box-sizing: border-box;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
 }
 
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
-/* CONTAINER SMARTPHONE TUNGGAL */
+/* CONTAINER UTAMA */
 .phone-container {
-    width: 360px;
-    height: 740px;
-    background-color: #f8fafc;
-    border-radius: 40px;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0f172a;
+    border-radius: 0;
     overflow: hidden;
     position: relative;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    border: 8px solid #334155;
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 0;
 }
 
 /* LAYAR UTAMA: MANAGEMENT SPA */
@@ -455,4 +456,637 @@ body {
 }
 .action-call-btn:hover {
     background-color: #0369a1;
+}
+
+/* --- PUSAT NOTIFIKASI KEKINIAN & MENARIK --- */
+.notification-center {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 150;
+    flex-direction: column;
+    padding: 20px;
+    color: white;
+    animation: fadeInNoti 0.4s ease;
+}
+
+@keyframes fadeInNoti {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.notch-indicator {
+    width: 60px;
+    height: 5px;
+    background-color: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    margin: 0 auto 15px;
+}
+
+.noti-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.noti-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.close-noti {
+    font-size: 28px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+    transition: color 0.2s;
+}
+
+.close-noti:hover {
+    color: white;
+}
+
+.noti-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.noti-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(255,255,255,0.08);
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    transition: background 0.2s;
+}
+
+.noti-item:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.noti-icon {
+    font-size: 24px;
+    margin-top: 2px;
+}
+
+.noti-body {
+    flex-grow: 1;
+}
+
+.noti-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.noti-body p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+}
+
+.noti-time {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+}
+
+/* VARIAN NOTIFIKASI MEDIS */
+.noti-item.medication {
+    border-left: 4px solid #db2777; /* Pink */
+}
+.noti-item.appointment {
+    border-left: 4px solid #0284c7; /* Blue */
+}
+.noti-item.health-tip {
+    border-left: 4px solid #16a34a; /* Green */
+}
+
+/* AKSES BADGE KHUSUS */
+.noti-action-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background-color: #db2777;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    text-transform: uppercase;
+}
+
+/* --- PROFILE & FAVORITE SCREENS --- */
+.small-action-btn {
+    background-color: #e0f2fe;
+    color: #0284c7;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.small-action-btn:hover { background-color: #bae6fd; }
+
+.article-card {
+    background: #fff;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+}
+.article-card h5 { margin: 0 0 6px; font-size: 13px; color: #0f172a; }
+.article-card p { margin: 0; font-size: 11px; color: #64748b; line-height: 1.4; }
+
+.profile-header-bg {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    padding: 40px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+.profile-avatar-large {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background-image: url('https://ui-avatars.com/api/?name=Randy&background=fff&color=0284c7');
+    background-size: cover;
+    border: 4px solid rgba(255,255,255,0.3);
+    margin-bottom: 12px;
+}
+.profile-name { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+.profile-id { margin: 0; font-size: 12px; opacity: 0.8; }
+
+.medical-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+.med-metric {
+    background: #fff;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+.med-metric span { display: block; font-size: 10px; color: #64748b; margin-bottom: 4px; text-transform: uppercase; }
+.med-metric strong { font-size: 15px; color: #0f172a; }
+
+.profile-menu-list {
+    padding: 0 20px;
+    flex-grow: 1;
+}
+.profile-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: #fff;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 1px solid #f1f5f9;
+}
+.p-icon { font-size: 18px; margin-right: 14px; }
+.p-text { flex-grow: 1; font-size: 13px; font-weight: 600; color: #334155; }
+.p-arrow { color: #94a3b8; font-size: 16px; font-weight: bold; }
+.profile-menu-item.logout .p-text { color: #ef4444; }
+
+/* --- LOGIN SCREEN STYLES --- */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 40px 24px;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    text-align: center;
+}
+.login-logo {
+    font-size: 64px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+.login-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px;
+    letter-spacing: -0.5px;
+}
+.login-subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 35px;
+}
+.login-input {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 16px;
+    font-size: 14px;
+    outline: none;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: border-color 0.2s;
+}
+.login-input:focus {
+    border-color: #0284c7;
+}
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    background-color: #0284c7;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    transition: background-color 0.2s;
+}
+.login-btn:hover {
+    background-color: #0369a1;
+}
+
+/* --- MODERN NOTIFICATION SCREEN --- */
+.notification-tabs {
+    display: flex;
+    gap: 15px;
+    padding: 10px 20px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #f1f5f9;
+}
+.noti-tab {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    background-color: #f1f5f9;
+    transition: all 0.2s;
+}
+.noti-tab.active {
+    background-color: #0f172a;
+    color: #fff;
+}
+.modern-noti-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    background-color: #fff;
+}
+.modern-noti-item {
+    display: flex;
+    padding: 18px 20px;
+    border-bottom: 1px solid #f8fafc;
+    gap: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.modern-noti-item:hover {
+    background-color: #f8fafc;
+}
+.modern-noti-item.unread {
+    background-color: #f0f9ff;
+    position: relative;
+}
+.modern-noti-item.unread::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background-color: #0284c7;
+    border-radius: 50%;
+}
+.modern-noti-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+.modern-noti-content {
+    flex-grow: 1;
+}
+.modern-noti-content h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: #0f172a;
+}
+.modern-noti-content p {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.4;
+}
+.modern-noti-time {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.custom-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999}
+.custom-box{background:#fff;max-width:500px;margin:8% auto;padding:20px;border-radius:16px}
+.closex{float:right;cursor:pointer;font-size:24px}
+.dark-mode{background:#121212!important;color:#fff!important}
+.dark-mode .profile-menu-item,.dark-mode .card,.dark-mode .custom-box{background:#1f1f1f!important;color:#fff}
+
+.profile-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center}
+.profile-modal-content{background:#fff;padding:20px;border-radius:20px;width:90%;max-width:320px;max-height:80vh;overflow:auto}
+.timeline-card,.payment-item,.insurance-card-modern{background:#eef6ff;margin:10px 0;padding:12px;border-radius:12px}
+.insurance-card-modern{background:linear-gradient(135deg,#2563eb,#38bdf8);color:white}
+.dark-mode,.dark-mode .screen{background:#0f172a!important;color:#f8fafc!important}
+.dark-mode .phone-container{background:#111827}
+.dark-mode .home-header,.dark-mode .med-metric,.dark-mode .profile-menu-item,.dark-mode .profile-modal-content{background:#1e293b!important;color:#fff!important}
+.dark-mode .main-title,.dark-mode .greeting-text,.dark-mode strong,.dark-mode .p-text{color:#fff!important}
+
+
+/* Dark mode fixes */
+body.dark-mode .modal-content,
+body.dark-mode .history-card,
+body.dark-mode .payment-card,
+body.dark-mode .timeline-item{
+  background:#334155 !important;
+  color:#ffffff !important;
+}
+body.dark-mode .modal-content *,
+body.dark-mode .history-card *,
+body.dark-mode .payment-card *,
+body.dark-mode .timeline-item *{
+  color:#ffffff !important;
+}
+
+/* Better toggle */
+.theme-toggle{display:flex;align-items:center;gap:15px;justify-content:center}
+.switch{position:relative;width:70px;height:36px}
+.switch input{display:none}
+.slider{position:absolute;inset:0;border-radius:30px;background:#cbd5e1;transition:.3s}
+.slider:before{content:'';position:absolute;width:28px;height:28px;left:4px;bottom:4px;background:#fff;border-radius:50%;transition:.3s}
+.switch input:checked + .slider{background:#2563eb}
+.switch input:checked + .slider:before{transform:translateX(34px)}
+
+
+/* DESKTOP PROFILE MODAL FIX */
+.profile-modal-content{
+ width:min(1100px,90vw)!important;
+ max-width:1100px!important;
+ min-height:500px;
+}
+.history-item,.payment-item{
+ background:linear-gradient(135deg,#2563eb,#38bdf8)!important;
+ color:#fff!important;
+ border-radius:16px;
+ padding:18px;
+ margin:12px 0;
+}
+.history-item *, .payment-item *{
+ color:#fff!important;
+ opacity:1!important;
+}
+.insurance-card{
+ background:linear-gradient(135deg,#2563eb,#38bdf8)!important;
+ color:#fff!important;
+}
+@media (min-width:768px){
+ .phone-container{
+   width:95vw!important;
+   height:92vh!important;
+   border-radius:18px!important;
+ }
+}
+
+
+/* Profile modal improvements */
+#profileContentModal .modal-content,
+.profile-modal-content{
+ border:none !important;
+ box-shadow:none !important;
+}
+
+.timeline-card{
+ background: linear-gradient(135deg,#2563eb,#38bdf8) !important;
+ color:#fff !important;
+ border:none !important;
+ border-radius:18px;
+ padding:18px;
+ margin:14px 0;
+}
+.timeline-card *{color:#fff !important;}
+
+.payment-item{
+ background: linear-gradient(135deg,#2563eb,#38bdf8) !important;
+ color:#fff !important;
+ border:none !important;
+ border-radius:18px;
+ padding:18px;
+ margin:14px 0;
+}
+
+#profileContentBody button,
+.close-modern-btn{
+ background:linear-gradient(135deg,#ef4444,#dc2626);
+ color:white;
+ border:none;
+ border-radius:12px;
+ padding:12px 28px;
+ font-size:16px;
+ font-weight:700;
+ cursor:pointer;
+ box-shadow:0 8px 20px rgba(239,68,68,.35);
+}
+#profileContentBody button:hover{transform:translateY(-2px);}
+
+
+/* Remove dashboard frame */
+.phone-container{
+    border:none !important;
+    box-shadow:none !important;
+    width:96vw !important;
+    max-width:none !important;
+}
+
+/* Insurance & payment spacing */
+.section-title-payment{
+    color:#fff;
+    font-size:18px;
+    font-weight:700;
+    margin:18px 0 10px 0;
+    padding-top:10px;
+}
+
+/* Medical history cards blue */
+.timeline-card{
+    background:linear-gradient(135deg,#2563eb,#38bdf8) !important;
+    color:#fff !important;
+    border:none !important;
+}
+.timeline-card *{
+    color:#fff !important;
+}
+
+
+html{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+::-webkit-scrollbar{
+    width:0;
+    height:0;
+    display:none;
+}
+
+*{
+    scrollbar-width:none;
+}
+
+.doctor-search-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center}
+.doctor-search-content{background:#1e293b;color:white;padding:24px;border-radius:16px;width:700px;max-width:90%}
+#doctorSearchInput{width:100%;padding:12px;border-radius:10px;border:none;margin:12px 0 18px}
+.doctor-card{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#2563eb,#38bdf8);padding:16px;border-radius:12px;margin-bottom:12px}
+.doctor-card button,.close-search-btn{padding:10px 16px;border:none;border-radius:8px;cursor:pointer}
+.close-search-btn{margin-top:10px}
+
+
+html,body{
+width:100%;
+height:100%;
+margin:0;
+padding:0;
+overflow:hidden;
+}
+#screen-login{background:#f1f5f9;}
+.login-container{
+max-width:100%;
+width:100%;
+height:100%;
+margin:0;
+border-radius:0 !important;
+box-shadow:none !important;
+}
+.phone-container{
+width:100vw !important;
+height:100vh !important;
+border:none !important;
+border-radius:0 !important;
+margin:0 !important;
+}
+
+
+/* Fix pembayaran text light mode */
+.payment-item,
+.timeline-card,
+.profile-modal-content,
+.profile-modal-content h2,
+.profile-modal-content h3,
+.profile-modal-content div,
+.profile-modal-content p{
+ color:#111827 !important;
+}
+.insurance-card-modern{color:#fff !important;}
+
+/* Hilangkan placeholder nama dokter di video call */
+.video-doc-info{
+ display:none !important;
+}
+
+
+.section-title-payment,
+.profile-modal-content h2,
+.profile-modal-content h3{
+ color:#ffffff !important;
+ font-weight:700;
+}
+.dark-mode .section-title-payment,
+.dark-mode .profile-modal-content h2,
+.dark-mode .profile-modal-content h3{
+ color:#ffffff !important;
+}
+.noti-tab{cursor:pointer;}
+.noti-tab.active{font-weight:700;}
+.video-doc-info{display:none;} /* sembunyikan panel nama dokter di video call */
+
+
+.insurance-modal-title{
+ color:#111827 !important;
+ font-weight:700;
+}
+body.dark-mode .insurance-modal-title{
+ color:#ffffff !important;
+}
+.section-title-payment{
+ color:#111827 !important;
+ font-size:18px;
+ font-weight:700;
+ margin:20px 0 10px;
+}
+body.dark-mode .section-title-payment{
+ color:#ffffff !important;
+}
+.video-doc-info{
+ display:flex !important;
+ visibility:visible !important;
+ opacity:1 !important;
+ z-index:9999;
+}
+.video-doc-text h4,.video-doc-text p{
+ color:#fff !important;
+}
+
+
+/* === FIX VISIBILITY === */
+.video-doc-info{
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    z-index:9999 !important;
+}
+
+.video-doc-text h4,
+.video-doc-text p{
+    color:#ffffff !important;
+}
+
+.profile-modal-content h2,
+.profile-modal-content h3,
+.profile-modal-content .modal-title{
+    color:#111827 !important;
+    font-weight:700 !important;
+}
+
+body.dark-mode .profile-modal-content h2,
+body.dark-mode .profile-modal-content h3,
+body.dark-mode .profile-modal-content .modal-title{
+    color:#ffffff !important;
+}
+
+body:not(.dark-mode) .profile-modal-content{
+    color:#111827 !important;
 }
