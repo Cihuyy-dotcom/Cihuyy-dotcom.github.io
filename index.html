@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Konsultasi Dokter - V2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <!-- SCREEN 1: HOME (HALAMAN UTAMA KONSULTASI) -->
+        <div class="screen active" id="screen-home">
+            <div class="home-header">
+                <div class="user-greeting">
+                    <div class="user-avatar"></div>
+                    <span class="greeting-text">Hi, Randy!</span>
+                </div>
+                <div class="main-title">Find the professional doctor,<br>quickly and promising.</div>
+                <input type="text" class="search-bar" placeholder="Search by specialist" onclick="showCategoryDetail('Pencarian', 'Fitur pencarian pintar ini terhubung langsung dengan sistem basis data rumah sakit pusat untuk menyaring ketersediaan jadwal dokter spesialis secara real-time berdasarkan keahlian klinis, lokasi praktik terdekat, dan penilaian pasien sebelumnya.', 'Saran Klinis: Masukkan kata kunci spesifik seperti Kardiovaskular, Geriatri, atau Retina untuk mendapatkan hasil akurasi penapisan dokter yang optimal.')">
+            </div>
+            
+            <div class="section-title">Browse by category</div>
+            <div class="category-grid">
+                <div class="category-item" onclick="showCategoryDetail('Geriatri & Perawatan Lansia (Tuci Renta)', 'Layanan penanganan medis komprehensif bagi pasien lanjut usia yang berfokus pada pencegahan, diagnosis, serta tata laksana sindrom geriatri seperti penurunan kognitif, instabilitas motorik, imobilisasi kronis, serta pengelolaan polifarmasi akibat penyakit degeneratif multipel.', 'Rekomendasi Utama: dr. Hendra Wijaya, Sp.PD-KGER (Spesialis Penyakit Dalam Konsultan Geriatri, Pengalaman 15 Tahun)')">
+                    <div class="category-icon">♿</div>
+                    <div class="category-name">Tuci Renta</div>
+                </div>
+                <div class="category-item" onclick="showCategoryDetail('Nutrisi & Kedokteran Gizi Klinis', 'Terapi nutrisi medis yang dirancang secara personalisasi untuk menangani gangguan metabolisme tubuh, pencegahan inflamasi sistemik, manajemen obesitas morbid, hingga penyusunan regimen diet klinis bagi pasien kritis atau pasca-tindakan operasi besar.', 'Rekomendasi Utama: dr. Sarah Angelina, Sp.GK (Spesialis Gizi Klinis, Konsultan Regulasi Metabolik)')">
+                    <div class="category-icon">🍎</div>
+                    <div class="category-name">Nutrisi</div>
+                </div>
+                <div class="category-item" onclick="showCategoryDetail('Kardiologi & Kardiovaskular (Hati)', 'Fokus klinis pada pemeriksaan, pencegahan, dan pengobatan penyakit jantung koroner, gagal jantung kongestif, aritmia kompleks, serta manajemen hipertensi esensial guna menekan risiko serangan stroke akut.', 'Rekomendasi Utama: dr. Budi Santoso, Sp.JP(K), FIHA (Spesialis Jantung & Pembuluh Darah, Konsultan Intervensi Vaskular)')">
+                    <div class="category-icon">💖</div>
+                    <div class="category-name">Hati</div>
+                </div>
+                <div class="category-item" onclick="showCategoryDetail('Kedokteran Umum & Penyakit Dalam', 'Pelayanan medis lini pertama yang holistik untuk mengevaluasi gejala sistemik awal, menegakkan diagnosis penyakit infeksi maupun non-infeksi, manajemen penyakit kronis jangka panjang, serta penyusunan rujukan subspesialis.', 'Rekomendasi Utama: dr. Yusuf Darmawanti, Sp.PD (Spesialis Penyakit Dalam, Ahli Manajemen Penyakit Kronis)')">
+                    <div class="category-icon">💊</div>
+                    <div class="category-name">Medicine</div>
+                </div>
+                <div class="category-item" onclick="showCategoryDetail('Oftalmologi (Kesehatan Mata)', 'Layanan diagnosis dan terapi bedah maupun non-bedah untuk menangani glaukoma akut, katarak senilis, degenerasi makula, kelainan refraksi ekstrem, serta komplikasi retinopati diabetik pada penglihatan.', 'Rekomendasi Utama: dr. Alessya Camella, Sp.M, M.Kes (Spesialis Mata, Konsultan Penyakit Segmen Posterior & Retina)')">
+                    <div class="category-icon">👁️</div>
+                    <div class="category-name">Mata</div>
+                </div>
+                <div class="category-item" onclick="showCategoryDetail('Manajemen Lemak Tubuh & Obesitas', 'Evaluasi medis mendalam mengenai komposisi adiposa, analisis laju metabolisme basal, serta intervensi klinis kombinasi farmakoterapi dan perancangan aktivitas fisik terukur untuk mengatasi sindrom metabolik.', 'Rekomendasi Utama: dr. Ahmad Bima, Sp.KO (Spesialis Kedokteran Olahraga & Manajemen Komposisi Tubuh)')">
+                    <div class="category-icon">⚖️</div>
+                    <div class="category-name">Body Fat</div>
+                </div>
+            </div>
+
+            <div class="section-title">Our top doctors</div>
+            <div class="doctor-list">
+                <div class="doctor-item" onclick="showDoctorProfile('dr. Yusuf Darmawanti, Sp.PD', 'Spesialis Penyakit Dalam dengan keahlian khusus dalam pengelolaan penyakit diabetes melitus tipe dua, hipertensi sistemik, dan gangguan pencernaan kronis. Beliau aktif dalam riset pencegahan komplikasi vaskular pada pasien dewasa.', 'Spesialis: Penyakit Dalam (Internal Medicine)', 'https://ui-avatars.com/api/?name=Yusuf+D&background=0d6efd&color=fff')">
+                    <div class="doc-avatar" style="background-image: url('https://ui-avatars.com/api/?name=Yusuf+D&background=0d6efd&color=fff')"></div>
+                    <div class="doc-info">
+                        <h4>dr. Yusuf Darmawanti, Sp.PD</h4>
+                        <p>Internal Medicine Specialist</p>
+                    </div>
+                </div>
+                <div class="doctor-item" onclick="showDoctorProfile('dr. Alessya Camella, Sp.M', 'Spesialis Mata konsultan retina dengan pengalaman klinis luas dalam melakukan operasi katarak fakoemulsifikasi dan terapi laser penanganan retinopati. Berkomitmen menjaga kualitas penglihatan pasien secara optimal.', 'Spesialis: Oftalmologi (Eye Specialist)', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80')">
+                    <div class="doc-avatar" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80')"></div>
+                    <div class="doc-info">
+                        <h4>dr. Alessya Camella, Sp.M</h4>
+                        <p>Eye Specialist</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-nav">
+                <div class="nav-item active">🏠</div>
+                <div class="nav-item" onclick="alert('Menu Notifikasi: Menampilkan pengingat jadwal minum obat dan konfirmasi janji medis mendatang yang terintegrasi dengan kalender kesehatan Anda.')">🔔</div>
+                <div class="nav-item" onclick="alert('Menu Favorit: Menyimpan daftar dokter spesialis kepercayaan Anda dan artikel edukasi kesehatan yang divalidasi oleh dewan medis.')">🤍</div>
+                <div class="nav-item" onclick="alert('Menu Profil: Pusat manajemen rekam medis digital, riwayat alergi obat, hasil laboratorium, dan kartu asuransi kesehatan Anda.')">👤</div>
+            </div>
+        </div>
+        
+        <!-- SCREEN 2: VIDEO CALL (MUNCUL HANYA SAAT INGIN VIDEO CALL) -->
+        <div class="screen" id="screen-video">
+            <div class="video-container">
+                <div class="video-header">
+                    <div class="video-doc-info">
+                        <div class="video-doc-avatar" id="video-active-avatar"></div>
+                        <div class="video-doc-text">
+                            <h4 id="video-active-name">Nama Dokter</h4>
+                            <p id="video-active-spec">Spesialisasi</p>
+                        </div>
+                    </div>
+                    <button class="end-call-btn" onclick="endVideoCall()">End Call</button>
+                </div>
+                <div class="user-video"></div>
+                <div class="video-medical-overlay">
+                    <p>Sambungan telemedika terenkripsi AES-256 aktif. Dokter dapat memantau indikator klinis secara visual melalui kamera beresolusi tinggi.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCREEN 3: RATE (MUNCUL SETELAH VIDEO CALL SELESAI) -->
+        <div class="screen rate-screen" id="screen-rate">
+            <div class="rate-title">Hope you are<br>feeling better now!</div>
+            
+            <div class="rate-avatar-container">
+                <div class="rate-avatar" id="rate-active-avatar"></div>
+            </div>
+            
+            <h3 class="rate-name" id="rate-active-name">Nama Dokter</h3>
+            <p class="rate-spec" id="rate-active-spec">Spesialisasi</p>
+            
+            <p class="rate-instructions">Berikan penilaian Anda untuk membantu kami menjaga mutu pelayanan medis nasional dan kesesuaian diagnosis klinis.</p>
+            
+            <div class="stars">
+                <span class="star" onclick="setRating(1)">★</span>
+                <span class="star" onclick="setRating(2)">★</span>
+                <span class="star" onclick="setRating(3)">★</span>
+                <span class="star" onclick="setRating(4)">★</span>
+                <span class="star" onclick="setRating(5)">★</span>
+            </div>
+            
+            <button class="rate-btn" onclick="submitRating()">Kirim Penilaian Medis</button>
+            
+            <div class="report-link" onclick="openReportForm()">Report for Bad Service</div>
+        </div>
+
+    </div>
+
+    <!-- MODAL DETAIL INFORMASI KESEHATAN DAN PROFILE DOKTER -->
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <div class="modal-badge">Informasi Klinis & Rekomendasi</div>
+            <h2 class="modal-title" id="modalTitle">Judul Tema</h2>
+            <div class="modal-divider"></div>
+            <p class="modal-desc" id="modalDesc">Penjelasan kesehatan medis secara mendalam.</p>
+            <div class="recommendation-box">
+                <div class="rec-label">Rekomendasi Tata Laksana & Ahli:</div>
+                <p id="modalRec" class="rec-text">Rekomendasi spesialis.</p>
+            </div>
+            <button class="action-call-btn" id="modalCallActionBtn">Mulai Video Call Konsultasi</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
