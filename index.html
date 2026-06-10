@@ -9,16 +9,30 @@
 <body>
 
     <div class="phone-container">
-        
-        <!-- SCREEN 1: HOME (HALAMAN UTAMA KONSULTASI) -->
-        <div class="screen active" id="screen-home">
+
+        <!-- SCREEN: LOGIN -->
+        <div class="screen active" id="screen-login">
+            <div class="login-container">
+                <div class="login-logo">🏥</div>
+                <h2 class="login-title">Akses Pasien</h2>
+                <p class="login-subtitle">Masuk untuk memulai layanan telemedika</p>
+                <input type="text" class="login-input" placeholder="ID Rekam Medis atau Email">
+                <input type="password" class="login-input" placeholder="Kata Sandi Autentikasi">
+                <button class="login-btn" onclick="loginAction()">Masuk Aplikasi</button>
+            </div>
+        </div>
+
+                        
+
+<!-- SCREEN 1: HOME (HALAMAN UTAMA KONSULTASI) -->
+        <div class="screen" id="screen-home">
             <div class="home-header">
                 <div class="user-greeting">
                     <div class="user-avatar"></div>
                     <span class="greeting-text">Hi, Randy!</span>
                 </div>
                 <div class="main-title">Find the professional doctor,<br>quickly and promising.</div>
-                <input type="text" class="search-bar" placeholder="Search by specialist" onclick="showCategoryDetail('Pencarian', 'Fitur pencarian pintar ini terhubung langsung dengan sistem basis data rumah sakit pusat untuk menyaring ketersediaan jadwal dokter spesialis secara real-time berdasarkan keahlian klinis, lokasi praktik terdekat, dan penilaian pasien sebelumnya.', 'Saran Klinis: Masukkan kata kunci spesifik seperti Kardiovaskular, Geriatri, atau Retina untuk mendapatkan hasil akurasi penapisan dokter yang optimal.')">
+                <input type="text" class="search-bar" placeholder="Search by specialist" onclick="showDoctorSearch()", 'Fitur pencarian pintar ini terhubung langsung dengan sistem basis data rumah sakit pusat untuk menyaring ketersediaan jadwal dokter spesialis secara real-time berdasarkan keahlian klinis, lokasi praktik terdekat, dan penilaian pasien sebelumnya.', 'Saran Klinis: Masukkan kata kunci spesifik seperti Kardiovaskular, Geriatri, atau Retina untuk mendapatkan hasil akurasi penapisan dokter yang optimal.')">
             </div>
             
             <div class="section-title">Browse by category</div>
@@ -35,11 +49,11 @@
                     <div class="category-icon">💖</div>
                     <div class="category-name">Hati</div>
                 </div>
-                <div class="category-item" onclick="showCategoryDetail('Kedokteran Umum & Penyakit Dalam', 'Pelayanan medis lini pertama yang holistik untuk mengevaluasi gejala sistemik awal, menegakkan diagnosis penyakit infeksi maupun non-infeksi, manajemen penyakit kronis jangka panjang, serta penyusunan rujukan subspesialis.', 'Rekomendasi Utama: dr. Yusuf Darmawanti, Sp.PD (Spesialis Penyakit Dalam, Ahli Manajemen Penyakit Kronis)')">
+                <div class="category-item" onclick="showCategoryDetail('Kedokteran Umum & Penyakit Dalam', 'Pelayanan medis lini pertama yang holistik untuk mengevaluasi gejala sistemik awal, menegakkan diagnosis penyakit infeksi maupun non-infeksi, manajemen penyakit kronis jangka panjang, serta penyusunan rujukan subspesialis.', 'Rekomendasi Utama: dr. Yusuf Darmawan, Sp.PD (Spesialis Penyakit Dalam, Ahli Manajemen Penyakit Kronis)')">
                     <div class="category-icon">💊</div>
                     <div class="category-name">Medicine</div>
                 </div>
-                <div class="category-item" onclick="showCategoryDetail('Oftalmologi (Kesehatan Mata)', 'Layanan diagnosis dan terapi bedah maupun non-bedah untuk menangani glaukoma akut, katarak senilis, degenerasi makula, kelainan refraksi ekstrem, serta komplikasi retinopati diabetik pada penglihatan.', 'Rekomendasi Utama: dr. Alessya Camella, Sp.M, M.Kes (Spesialis Mata, Konsultan Penyakit Segmen Posterior & Retina)')">
+                <div class="category-item" onclick="showCategoryDetail('Oftalmologi (Kesehatan Mata)', 'Layanan diagnosis dan terapi bedah maupun non-bedah untuk menangani glaukoma akut, katarak senilis, degenerasi makula, kelainan refraksi ekstrem, serta komplikasi retinopati diabetik pada penglihatan.', 'Rekomendasi Utama: dr. Rashad Dwi Respati, Sp.M, M.Kes (Spesialis Mata, Konsultan Penyakit Segmen Posterior & Retina)')">
                     <div class="category-icon">👁️</div>
                     <div class="category-name">Mata</div>
                 </div>
@@ -51,30 +65,206 @@
 
             <div class="section-title">Our top doctors</div>
             <div class="doctor-list">
-                <div class="doctor-item" onclick="showDoctorProfile('dr. Yusuf Darmawanti, Sp.PD', 'Spesialis Penyakit Dalam dengan keahlian khusus dalam pengelolaan penyakit diabetes melitus tipe dua, hipertensi sistemik, dan gangguan pencernaan kronis. Beliau aktif dalam riset pencegahan komplikasi vaskular pada pasien dewasa.', 'Spesialis: Penyakit Dalam (Internal Medicine)', 'https://ui-avatars.com/api/?name=Yusuf+D&background=0d6efd&color=fff')">
+                <div class="doctor-item" onclick="showDoctorProfile('dr. Yusuf Darmawan, Sp.PD', 'Spesialis Penyakit Dalam dengan keahlian khusus dalam pengelolaan penyakit diabetes melitus tipe dua, hipertensi sistemik, dan gangguan pencernaan kronis. Beliau aktif dalam riset pencegahan komplikasi vaskular pada pasien dewasa.', 'Spesialis: Penyakit Dalam (Internal Medicine)', 'https://ui-avatars.com/api/?name=Yusuf+D&background=0d6efd&color=fff')">
                     <div class="doc-avatar" style="background-image: url('https://ui-avatars.com/api/?name=Yusuf+D&background=0d6efd&color=fff')"></div>
                     <div class="doc-info">
-                        <h4>dr. Yusuf Darmawanti, Sp.PD</h4>
+                        <h4>dr. Yusuf Darmawan, Sp.PD</h4>
                         <p>Internal Medicine Specialist</p>
                     </div>
                 </div>
-                <div class="doctor-item" onclick="showDoctorProfile('dr. Alessya Camella, Sp.M', 'Spesialis Mata konsultan retina dengan pengalaman klinis luas dalam melakukan operasi katarak fakoemulsifikasi dan terapi laser penanganan retinopati. Berkomitmen menjaga kualitas penglihatan pasien secara optimal.', 'Spesialis: Oftalmologi (Eye Specialist)', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80')">
+                <div class="doctor-item" onclick="showDoctorProfile('dr. Rashad Dwi Respati, Sp.M', 'Spesialis Mata konsultan retina dengan pengalaman klinis luas dalam melakukan operasi katarak fakoemulsifikasi dan terapi laser penanganan retinopati. Berkomitmen menjaga kualitas penglihatan pasien secara optimal.', 'Spesialis: Oftalmologi (Eye Specialist)', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80')">
                     <div class="doc-avatar" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80')"></div>
                     <div class="doc-info">
-                        <h4>dr. Alessya Camella, Sp.M</h4>
+                        <h4>dr. Rashad Dwi Respati, Sp.M</h4>
                         <p>Eye Specialist</p>
                     </div>
                 </div>
             </div>
 
+            
             <div class="bottom-nav">
-                <div class="nav-item active">🏠</div>
-                <div class="nav-item" onclick="alert('Menu Notifikasi: Menampilkan pengingat jadwal minum obat dan konfirmasi janji medis mendatang yang terintegrasi dengan kalender kesehatan Anda.')">🔔</div>
-                <div class="nav-item" onclick="alert('Menu Favorit: Menyimpan daftar dokter spesialis kepercayaan Anda dan artikel edukasi kesehatan yang divalidasi oleh dewan medis.')">🤍</div>
-                <div class="nav-item" onclick="alert('Menu Profil: Pusat manajemen rekam medis digital, riwayat alergi obat, hasil laboratorium, dan kartu asuransi kesehatan Anda.')">👤</div>
+                <div class="nav-item active" id="nav-home" onclick="switchMainTab('screen-home', 'nav-home')">🏠</div>
+                <div class="nav-item" id="nav-noti" onclick="switchMainTab('screen-notifications', 'nav-noti')">🔔</div>
+                <div class="nav-item" id="nav-fav" onclick="switchMainTab('screen-favorite', 'nav-fav')">🤍</div>
+                <div class="nav-item" id="nav-prof" onclick="switchMainTab('screen-profile', 'nav-prof')">👤</div>
             </div>
+
+        </div>
         </div>
         
+        
+        <!-- SCREEN: FAVORITE -->
+        <div class="screen" id="screen-favorite">
+            <div class="home-header">
+                <div class="main-title">Dokter Tersimpan</div>
+                <p style="color:#64748b; font-size:13px; margin-top:-10px; margin-bottom:0;">Akses cepat untuk spesialis kepercayaan Anda.</p>
+            </div>
+            
+            <div class="doctor-list" style="margin-top: 20px;">
+                <div class="doctor-item">
+                    <div class="doc-avatar" style="background-image: url('https://ui-avatars.com/api/?name=Yusuf+D&background=0d6efd&color=fff')"></div>
+                    <div class="doc-info">
+                        <h4>dr. Yusuf Darmawan, Sp.PD</h4>
+                        <p>Internal Medicine Specialist</p>
+                    </div>
+                    <button class="small-action-btn" onclick="showDoctorProfile('dr. Yusuf Darmawan, Sp.PD', 'Spesialis Penyakit Dalam dengan keahlian khusus dalam pengelolaan penyakit diabetes melitus tipe dua, hipertensi sistemik, dan gangguan pencernaan kronis.', 'Spesialis: Penyakit Dalam', 'https://ui-avatars.com/api/?name=Yusuf+D&background=0d6efd&color=fff')">Konsul</button>
+                </div>
+                <div class="doctor-item">
+                    <div class="doc-avatar" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80')"></div>
+                    <div class="doc-info">
+                        <h4>dr. Rashad Dwi Respati, Sp.M</h4>
+                        <p>Eye Specialist</p>
+                    </div>
+                    <button class="small-action-btn" onclick="showDoctorProfile('dr. Rashad Dwi Respati, Sp.M', 'Spesialis Mata konsultan retina dengan pengalaman klinis luas dalam melakukan operasi katarak fakoemulsifikasi dan terapi laser penanganan retinopati.', 'Spesialis: Oftalmologi', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80')">Konsul</button>
+                </div>
+            </div>
+            
+            <div class="section-title">Artikel Kesehatan Favorit</div>
+            <div class="article-list" style="padding: 0 20px;">
+                <div class="article-card">
+                    <h5>Menjaga Kesehatan Mata di Era Digital</h5>
+                    <p>Membaca panduan ergonomi layar sentuh untuk mencegah astenopia...</p>
+                </div>
+                <div class="article-card">
+                    <h5>Diet Nutrisi untuk Pasien Hipertensi</h5>
+                    <p>Penyusunan rasio makronutrien ideal guna menstabilkan tekanan darah...</p>
+                </div>
+            </div>
+            
+            <!-- Duplikat Bottom Nav untuk layarnya sendiri -->
+            <div class="bottom-nav">
+                <div class="nav-item" id="nav-home-fav" onclick="switchMainTab('screen-home', 'nav-home')">🏠</div>
+                <div class="nav-item" id="nav-noti-fav" onclick="switchMainTab('screen-notifications', 'nav-noti')">🔔</div>
+                <div class="nav-item active" id="nav-fav-fav" onclick="switchMainTab('screen-favorite', 'nav-fav')">🤍</div>
+                <div class="nav-item" id="nav-prof-fav" onclick="switchMainTab('screen-profile', 'nav-prof')">👤</div>
+            </div>
+        </div>
+
+        
+        <!-- SCREEN: NOTIFICATIONS -->
+        <div class="screen" id="screen-notifications">
+            <div class="home-header" style="background-color: #fff;">
+                <div class="main-title" style="margin-bottom: 5px;">Notifikasi</div>
+                <p style="color:#64748b; font-size:13px; margin:0;">Pembaruan aktivitas medis Anda</p>
+            </div>
+            
+            <div class="notification-tabs">
+                <div class="noti-tab active" onclick="filterNotifTab('all',this)">Semua</div>
+                <div class="noti-tab" onclick="filterNotifTab('unread',this)">Belum Dibaca</div>
+                <div class="noti-tab" onclick="filterNotifTab('reminder',this)">Pengingat</div>
+            </div>
+            
+            <div class="modern-noti-list">
+                
+                <div class="modern-noti-item unread appointment">
+                    <div class="modern-noti-icon" style="background-color: #e0e7ff; color: #4f46e5;">
+                        📅
+                    </div>
+                    <div class="modern-noti-content">
+                        <h4>Janji Temu Dikonfirmasi</h4>
+                        <p>Konsultasi dengan <strong>dr. Rashad Dwi Respati, Sp.M</strong> dijadwalkan pada besok pukul 10:00 WIB.</p>
+                        <span class="modern-noti-time">Baru saja</span>
+                    </div>
+                </div>
+                
+                <div class="modern-noti-item unread reminder">
+                    <div class="modern-noti-icon" style="background-color: #fce7f3; color: #db2777;">
+                        💊
+                    </div>
+                    <div class="modern-noti-content">
+                        <h4>Pengingat Minum Obat</h4>
+                        <p>Waktunya meminum <strong>Amlodipine 5mg</strong> (1 tablet) setelah makan malam.</p>
+                        <span class="modern-noti-time">10 menit yang lalu</span>
+                    </div>
+                </div>
+                
+                <div class="modern-noti-item">
+                    <div class="modern-noti-icon" style="background-color: #dcfce7; color: #16a34a;">
+                        📋
+                    </div>
+                    <div class="modern-noti-content">
+                        <h4>Hasil Lab Tersedia</h4>
+                        <p>Hasil tes darah rutin Anda sudah dapat diunduh melalui rekam medis digital.</p>
+                        <span class="modern-noti-time">Kemarin, 14:30</span>
+                    </div>
+                </div>
+                
+                <div class="modern-noti-item">
+                    <div class="modern-noti-icon" style="background-color: #fef9c3; color: #ca8a04;">
+                        💳
+                    </div>
+                    <div class="modern-noti-content">
+                        <h4>Pembayaran Berhasil</h4>
+                        <p>Tagihan konsultasi senilai Rp150.000 telah terbayar menggunakan asuransi Anda.</p>
+                        <span class="modern-noti-time">2 Hari yang lalu</span>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Duplikat Bottom Nav untuk layarnya sendiri -->
+            <div class="bottom-nav">
+                <div class="nav-item" id="nav-home-noti" onclick="switchMainTab('screen-home', 'nav-home')">🏠</div>
+                <div class="nav-item active" id="nav-noti-noti" onclick="switchMainTab('screen-notifications', 'nav-noti')">🔔</div>
+                <div class="nav-item" id="nav-fav-noti" onclick="switchMainTab('screen-favorite', 'nav-fav')">🤍</div>
+                <div class="nav-item" id="nav-prof-noti" onclick="switchMainTab('screen-profile', 'nav-prof')">👤</div>
+            </div>
+        </div>
+
+        <!-- SCREEN: PROFILE -->
+        <div class="screen" id="screen-profile">
+            <div class="profile-header-bg">
+                <div class="profile-avatar-large"></div>
+                <h3 class="profile-name">Randy</h3>
+                <p class="profile-id">ID Pasien: 884-291-002</p>
+            </div>
+            
+            <div class="medical-grid">
+                <div class="med-metric">
+                    <span>Gol. Darah</span>
+                    <strong>O+</strong>
+                </div>
+                <div class="med-metric">
+                    <span>Tinggi</span>
+                    <strong>172 cm</strong>
+                </div>
+                <div class="med-metric">
+                    <span>Berat</span>
+                    <strong>68 kg</strong>
+                </div>
+            </div>
+            
+            <div class="profile-menu-list">
+                <div class="profile-menu-item" onclick="openProfileMenu('Riwayat Rekam Medis Terpadu')">
+                    <span class="p-icon">📝</span>
+                    <div class="p-text">Riwayat Rekam Medis Terpadu</div>
+                    <span class="p-arrow">›</span>
+                </div>
+                <div class="profile-menu-item" onclick="openProfileMenu('Kartu Asuransi & Pembayaran')">
+                    <span class="p-icon">💳</span>
+                    <div class="p-text">Kartu Asuransi & Pembayaran</div>
+                    <span class="p-arrow">›</span>
+                </div>
+                <div class="profile-menu-item" onclick="openProfileMenu('Pengaturan Akun & Keamanan')">
+                    <span class="p-icon">⚙️</span>
+                    <div class="p-text">Pengaturan Akun & Keamanan</div>
+                    <span class="p-arrow">›</span>
+                </div>
+                <div class="profile-menu-item logout" onclick="logoutAction()">
+                    <span class="p-icon">🚪</span>
+                    <div class="p-text">Keluar Aplikasi</div>
+                </div>
+            </div>
+
+            <!-- Duplikat Bottom Nav untuk layarnya sendiri -->
+            <div class="bottom-nav">
+                <div class="nav-item" id="nav-home-prof" onclick="switchMainTab('screen-home', 'nav-home')">🏠</div>
+                <div class="nav-item" id="nav-noti-prof" onclick="switchMainTab('screen-notifications', 'nav-noti')">🔔</div>
+                <div class="nav-item" id="nav-fav-prof" onclick="switchMainTab('screen-favorite', 'nav-fav')">🤍</div>
+                <div class="nav-item active" id="nav-prof-prof" onclick="switchMainTab('screen-profile', 'nav-prof')">👤</div>
+            </div>
+        </div>
+
         <!-- SCREEN 2: VIDEO CALL (MUNCUL HANYA SAAT INGIN VIDEO CALL) -->
         <div class="screen" id="screen-video">
             <div class="video-container">
@@ -140,5 +330,22 @@
     </div>
 
     <script src="script.js"></script>
+<div id="customNotification" style="display:none;position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#fff;padding:18px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.2);z-index:9999;min-width:300px;"><h3 id="notifTitle">Informasi</h3><p id="notifMessage"></p><button onclick="closeNotification()">OK</button></div>
+<div id="customModal" class="custom-modal"><div class="custom-box"><span onclick="closeCustomModal()" class="closex">×</span><h3 id="customTitle"></h3><div id="customContent"></div></div></div>
+
+<div id="profileContentModal" class="profile-modal">
+<div class="profile-modal-content" id="profileContentBody"></div>
+</div>
+
+<div id="doctorSearchModal" class="doctor-search-modal">
+<div class="doctor-search-content">
+<h2>🔍 Cari Dokter</h2>
+<input type="text" id="doctorSearchInput" placeholder="Cari nama dokter atau spesialis..." onkeyup="filterDoctors()">
+<div id="doctorCards">
+<div class="doctor-card"><div><h3>dr. Yusuf Darmawan, Sp.PD</h3><p>Spesialis Penyakit Dalam</p></div><button onclick="startVideoCall('dr. Yusuf Darmawan, Sp.PD')">Video Call</button></div>
+<div class="doctor-card"><div><h3>dr. Rashad Dwi Respati, Sp.M</h3><p>Spesialis Mata</p></div><button onclick="startVideoCall('dr. Rashad Dwi Respati, Sp.M')">Video Call</button></div>
+</div>
+<button class="close-search-btn" onclick="closeDoctorSearch()">Tutup</button>
+</div></div>
 </body>
 </html>
